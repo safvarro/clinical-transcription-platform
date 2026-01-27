@@ -1,0 +1,46 @@
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 280px;
+    }
+
+    .upload-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-panel {
+        border-right: none;
+        border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+    }
+
+    .result-panel:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+    }
+
+    .content-area {
+        padding: 24px 16px;
+    }
+
+    .upload-container {
+        padding: 24px;
+    }
+
+    .content-title {
+        font-size: 24px;
+    }
+} 
