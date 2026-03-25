@@ -1,0 +1,52 @@
+{
+  "section_reviews": {
+    "Reason for Visit": {
+      "hallucinations": [],
+      "missing_info": [],
+      "recommendations": []
+    },
+    "Vitals and Statistics": {
+      "hallucinations": [],
+      "missing_info": [],
+      "recommendations": []
+    },
+    "Medical History": {
+      "hallucinations": [],
+      "missing_info": [],
+      "recommendations": []
+    },
+    "Physical Exam Findings": {
+      "hallucinations": [
+        {
+          "span": "General: Alert and oriented",
+          "reason": "The transcript does not mention any general physical exam findings."
+        },
+        {
+          "span": "Cardiovascular: Deep breath examination performed, specific findings not detailed",
+          "reason": "The transcript does not mention a deep breath examination being performed."
+        },
+        {
+          "span": "Respiratory: No shortness of breath reported",
+          "reason": "While the patient did report no shortness of breath, this was not part of a physical exam finding."
+        }
+      ],
+      "missing_info": [],
+      "recommendations": [
+        "Remove unsupported physical exam findings from the summary."
+      ]
+    },
+    "Diagnosis": {
+      "hallucinations": [],
+      "missing_info": [],
+      "recommendations": []
+    },
+    "Encounter Plan": {
+      "hallucinations": [],
+      "missing_info": [],
+      "recommendations": []
+    }
+  },
+  "unexpected_sections": [],
+  "missing_sections": [],
+  "overall_status": "needs_review"
+}

@@ -1,0 +1,402 @@
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.mode-button {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+    min-width: 100px;
+    justify-content: center;
+}
+
+.mode-button:hover:not(.disabled) {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+}
+
+.mode-button.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-color: #667eea;
+    color: white;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.mode-button.active i {
+    color: white;
+}
+
+.mode-button.disabled {
+    background: rgba(156, 163, 175, 0.3);
+    border-color: rgba(156, 163, 175, 0.5);
+    color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.mode-button.disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.mode-button i {
+    font-size: 12px;
+    color: #667eea;
+    transition: color 0.3s ease;
+}
+
+.mode-button.active i {
+    color: white;
+}
+
+.mode-button.disabled i {
+    color: #9ca3af;
+}
+
+.mode-button:active:not(.disabled) {
+    transform: scale(0.95);
+}
+
+/* Special styling for Single File button to indicate it's the home/return button */
+.mode-button[data-mode="single"] {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-color: #667eea;
+}
+
+.mode-button[data-mode="single"]:hover:not(.disabled) {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+    border-color: #667eea;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.mode-button[data-mode="single"] i {
+    color: #667eea;
+    transition: transform 0.3s ease;
+}
+
+.mode-button[data-mode="single"]:hover i {
+    transform: scale(1.1);
+}
+
+.upload-container {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    max-width: 550px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.upload-container:hover {
+    transform: translateY(-5px);
+}
+
+.upload-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    justify-content: center;
+}
+
+.upload-icon {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.upload-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Alternative compact horizontal layout */
+.upload-grid.compact {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 400px;
+}
+
+.upload-grid.compact .upload-zone {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 12px 16px;
+    min-height: 60px;
+    max-width: none;
+}
+
+.upload-grid.compact .upload-zone-icon {
+    margin-bottom: 0;
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.upload-grid.compact .upload-zone-title {
+    margin-bottom: 2px;
+}
+
+.upload-grid.compact .upload-zone-desc {
+    font-size: 10px;
+}
+
+/* Ultra compact single column layout */
+.upload-grid.ultra-compact {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-width: 320px;
+}
+
+.upload-grid.ultra-compact .upload-zone {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 8px 12px;
+    min-height: 50px;
+    max-width: none;
+}
+
+.upload-grid.ultra-compact .upload-zone-icon {
+    margin-bottom: 0;
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.upload-grid.ultra-compact .upload-zone-title {
+    margin-bottom: 1px;
+    font-size: 13px;
+}
+
+.upload-grid.ultra-compact .upload-zone-desc {
+    font-size: 9px;
+}
+
+.upload-zone {
+    border: 2px dashed rgba(102, 126, 234, 0.4);
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.9));
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    backdrop-filter: blur(10px);
+    min-height: 70px;
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.upload-zone:hover {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(219, 234, 254, 0.9));
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+}
+
+.upload-zone.dragover {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(239, 246, 255, 1), rgba(219, 234, 254, 1));
+    transform: scale(1.02);
+}
+
+.upload-zone-icon {
+    font-size: 20px;
+    color: #667eea;
+    margin-bottom: 6px;
+    transition: transform 0.3s ease;
+}
+
+.upload-zone:hover .upload-zone-icon {
+    transform: scale(1.1);
+}
+
+.upload-zone-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 3px;
+}
+
+.upload-zone-desc {
+    font-size: 10px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.file-input {
+    display: none;
+}
+
+.file-status {
+    margin-top: 12px;
+}
+
+.file-status-item {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.file-status-item i {
+    color: white;
+    font-size: 16px;
+}
+
+.action-bar {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+    border-top: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+.primary-button {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 160px;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.primary-button:hover::before {
+    left: 100%;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+
+.primary-button:active {
+    transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.audio-player {
+    width: 100%;
+    margin-top: 16px;
+    border-radius: 8px;
+}
+
+.back-button {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.secondary-button {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    color: #374151;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+}
+
+.secondary-button:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+}
+
+.secondary-button i {
+    font-size: 12px;
+    color: #667eea;
+}
