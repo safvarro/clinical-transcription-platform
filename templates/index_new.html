@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content-header">
+    <h1 class="content-title">Transcription Evaluation and Analysis</h1>
+    <p class="content-subtitle">Upload your audio file and ground truth text to evaluate transcription accuracy</p>
+
+    <div class="mode-selector">
+        <button class="mode-button active" data-mode="single" title="Return to file upload">
+            <i class="fas fa-home"></i>
+            <span>Single File</span>
+        </button>
+        <button class="mode-button disabled" data-mode="batch" disabled>
+            <i class="fas fa-eye"></i>
+            <span>Batching</span>
+        </button>
+        <button class="mode-button disabled" data-mode="multiple" disabled>
+            <i class="fas fa-eye"></i>
+            <span>Multiple Files</span>
+        </button>
+        <button class="mode-button" data-mode="streaming">
+            <i class="fas fa-broadcast-tower"></i>
+            <span>Streaming</span>
+        </button>
+    </div>
+
+    <div id="backToUploadBtn" class="back-button" style="display: none;">
+        <button class="secondary-button">
+            <i class="fas fa-arrow-left"></i>
+            Back to Upload
+        </button>
+    </div>
+</div>
+
+<div class="upload-container">
+    <div class="upload-header">
+        <div class="upload-icon">
+            <i class="fas fa-upload"></i>
+        </div>
+        <h2 class="upload-title">Upload Files</h2>
+    </div>
+
+    <form id="transcribeForm">
+        <div class="upload-grid">
+            <div>
+                <div class="upload-zone" onclick="document.getElementById('groundTruthFile').click()">
+                    <div class="upload-zone-icon">
+                        <i class="fas fa-file-text"></i>
+                    </div>
+                    <div class="upload-zone-title">Ground Truth File</div>
+                    <div class="upload-zone-desc">Upload .txt, .md, .pdf, or .docx file</div>
+                </div>
+                <input type="file" id="groundTruthFile" name="ground_truth_file"
+                       accept=".txt,.md,.pdf,.docx" class="file-input" required>
+                <div id="groundTruthPreview" class="file-status"></div>
+            </div>
+
+            <div>
+                <div class="upload-zone" onclick="document.getElementById('audioFile').click()">
+                    <div class="upload-zone-icon">
+                        <i class="fas fa-file-audio"></i>
+                    </div>
+                    <div class="upload-zone-title">Audio File</div>
+                    <div class="upload-zone-desc">Upload .mp3, .wav, or .m4a file</div>
+                </div>
+                <input type="file" id="audioFile" name="audio_file"
+                       accept=".mp3,.wav,.m4a" class="file-input" required>
+                <div id="audioPreview" class="file-status"></div>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button type="submit" class="primary-button">
+                <i class="fas fa-play"></i>
+                Start Analysis
+            </button>
+            <button type="button" id="testButton" class="secondary-button" style="margin-left: 10px;">
+                <i class="fas fa-bug"></i>
+                Test Connection
+            </button>
+            <a href="/evidence_mapping" class="secondary-button evidence-mapping-btn" style="margin-left: 10px; text-decoration: none;">
+                <i class="fas fa-link"></i>
+                Evidence Mapping
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Evidence Mapping Search Bar -->
+<div id="evidenceSearchBar" class="evidence-search-bar" style="display: none;">
+    <div class="search-container">
+        <div class="search-input-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="evidenceSearchInput" class="search-input" placeholder="Paste text from summary to highlight in transcription...">
+            <button type="button" id="clearSearchBtn" class="clear-search-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="results" class="results-section">
+    <div class="results-header">
+        <h3 class="results-title">
+            <i class="fas fa-chart-bar"></i>
+            Analysis Results
+        </h3>
+        <div class="results-actions" style="display: none;" id="resultsActions">
+            <a href="/evidence_mapping" class="primary-button" style="text-decoration: none;">
+                <i class="fas fa-link"></i>
+                View Evidence Mapping
+            </a>
+        </div>
+    </div>
+
+    <div class="results-grid">
+        <div class="result-panel">
+            <div class="result-panel-header">
+                <h4 class="result-panel-title">
+                    <i class="fas fa-file-text"></i>
+                    <span id="leftPanelTitle">Ground Truth</span>
+                </h4>
+            </div>
+            <div class="result-panel-content">
+                <div id="leftPanelText" class="result-text"></div>
+            </div>
+        </div>
+
+        <div class="result-panel">
+            <div class="result-panel-header">
+                <h4 class="result-panel-title">
+                    <i class="fas fa-microphone"></i>
+                    <span id="rightPanelTitle">Transcription - <span id="selectedModelName"></span></span>
+                </h4>
+            </div>
+            <div class="result-panel-content">
+                <div id="rightPanelText" class="result-text"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Evidence Mapping Results - Hidden since we're doing direct highlighting -->
+<div id="evidenceResults" class="evidence-results" style="display: none;"></div>
+
+{% include 'components/streaming.html' %}
+{% endblock %}

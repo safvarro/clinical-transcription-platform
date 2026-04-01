@@ -1,0 +1,25 @@
+# Python package dependencies for Clinical Transcription Platform
+# Install with: pip install -r requirements.txt
+# After installation, run: python setup_nltk.py (to download NLTK data)
+
+boto3>=1.39.10
+requests>=2.32.4
+flask>=3.0.0
+werkzeug>=3.0.0
+python-dotenv>=1.1.1
+jiwer>=4.0.0
+gunicorn>=21.0.0
+nltk>=3.8.1
+PyPDF2>=3.0.1
+python-docx>=1.1.0
+sagemaker>=2.200.0
+flask-socketio>=5.3.0
+amazon-transcribe>=0.6.0
+asyncio-mqtt>=0.13.0
+deepgram-sdk>=3.0.0
+assemblyai>=0.43.0
+google-generativeai>=0.8.0
+sounddevice>=0.5.0
+websockets>=12.0
+editdistance>=0.6.0
+openai>=1.0.0
