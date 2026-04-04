@@ -1,0 +1,68 @@
+<div id="streamingModule" class="streaming-module" style="display: none;">
+    <div class="streaming-header">
+        <div class="streaming-controls">
+            <button id="startStreamingBtn" class="streaming-button start">
+                <i class="fas fa-play"></i>
+                Start Streaming
+            </button>
+            <button id="stopStreamingBtn" class="streaming-button stop" style="display: none;">
+                <i class="fas fa-stop"></i>
+                Stop Streaming
+            </button>
+            <button id="clearStreamingBtn" class="streaming-button clear">
+                <i class="fas fa-trash"></i>
+                Clear Chat
+            </button>
+        </div>
+        <div class="streaming-status">
+            <span id="streamingStatus" class="status-indicator">
+                <i class="fas fa-circle"></i>
+                Ready to Stream
+            </span>
+            <div class="speaker-toggle">
+                <label>
+                    <input type="checkbox" id="showSpeakers" checked>
+                    Show Speaker Labels
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="streaming-content">
+        <div class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <!-- Messages will be added here dynamically -->
+            </div>
+        </div>
+
+        <div class="streaming-sidebar">
+            <div class="streaming-stats">
+                <h4>Statistics</h4>
+                <div class="stat-item">
+                    <span class="stat-label">Duration:</span>
+                    <span id="streamingDuration" class="stat-value">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Messages:</span>
+                    <span id="messageCount" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Avg Latency:</span>
+                    <span id="latencyLevel" class="stat-value">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">First Word:</span>
+                    <span id="firstWordLatency" class="stat-value">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Model:</span>
+                    <span id="currentModel" class="stat-value">AWS Transcribe</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Type:</span>
+                    <span class="stat-value">Real-time</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
