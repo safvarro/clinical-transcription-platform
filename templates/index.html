@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcription Analysis Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/streaming.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1a1a1a;
+            line-height: 1.5;
+            font-weight: 400;
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            padding: 0 24px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #6b7280;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            background: transparent;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: rgba(255, 255, 255, 0.9);
+            border-right: 1px solid rgba(229, 231, 235, 0.5);
+            padding: 32px 24px;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+        }
+
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .model-selector {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(209, 213, 219, 0.5);
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .model-selector:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .model-selector:hover {
+            border-color: #667eea;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .metrics-panel {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.9));
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 16px;
+            padding: 20px;
+            display: none;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .metric-item:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .metric-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .content-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content-subtitle {
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .mode-button {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 16px;
+            padding: 16px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(10px);
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .mode-button:hover:not(.disabled) {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .mode-button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: #667eea;
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .mode-button.active i {
+            color: white;
+        }
+
+        .mode-button.disabled {
+            background: rgba(156, 163, 175, 0.3);
+            border-color: rgba(156, 163, 175, 0.5);
+            color: #9ca3af;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .mode-button.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .mode-button i {
+            font-size: 16px;
+            color: #667eea;
+            transition: color 0.3s ease;
+        }
+
+        .mode-button.active i {
+            color: white;
+        }
+
+        .mode-button.disabled i {
+            color: #9ca3af;
+        }
+
+        .mode-button:active:not(.disabled) {
+            transform: scale(0.95);
+        }
+
+        .upload-container {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .upload-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .upload-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            justify-content: center;
+        }
+
+        .upload-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .upload-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .upload-zone {
+            border: 3px dashed rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.8), rgba(241, 245, 249, 0.8));
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-zone:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(219, 234, 254, 0.9));
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .upload-zone.dragover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(239, 246, 255, 1), rgba(219, 234, 254, 1));
+            transform: scale(1.02);
+        }
+
+        .upload-zone-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .upload-zone:hover .upload-zone-icon {
+            transform: scale(1.1);
+        }
+
+        .upload-zone-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .upload-zone-desc {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-status {
+            margin-top: 20px;
+        }
+
+        .file-status-item {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .file-status-item i {
+            color: white;
+            font-size: 16px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .primary-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .primary-button:hover::before {
+            left: 100%;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .primary-button:active {
+            transform: translateY(-1px);
+        }
+
+        .primary-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+
+        .loading-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(102, 126, 234, 0.2);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loading-subtext {
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .results-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-header {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.9));
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            padding: 24px 32px;
+        }
+
+        .results-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+        }
+
+        .result-panel {
+            border-right: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .result-panel:last-child {
+            border-right: none;
+        }
+
+        .result-panel-header {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.8), rgba(241, 245, 249, 0.8));
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            padding: 20px 24px;
+        }
+
+        .result-panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .result-panel-content {
+            padding: 24px;
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .result-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #374151;
+            white-space: pre-wrap;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.8), rgba(241, 245, 249, 0.8));
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-top: 16px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 280px;
+            }
+
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-panel {
+                border-right: none;
+                border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            }
+
+            .result-panel:last-child {
+                border-bottom: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            }
+
+            .content-area {
+                padding: 24px 16px;
+            }
+
+            .upload-container {
+                padding: 24px;
+            }
+
+            .content-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <span>Transcription Analysis</span>
+                </div>
+                <div class="header-title">Platform</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Model Configuration</div>
+                    <select id="modelSelect" class="model-selector">
+                        <option value="Whisper">Whisper</option>
+                        <option value="AWS Transcribe">AWS Transcribe</option>
+                        <option value="Medical Transcribe">Medical Transcribe</option>
+                        <option value="HealthScribe">HealthScribe</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Performance Metrics</div>
+                    <div id="accuracyDisplay" class="metrics-panel">
+                        <div class="metric-item">
+                            <span class="metric-label">Accuracy</span>
+                            <span id="accuracyValue" class="metric-value"></span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Word Error Rate</span>
+                            <span id="werValue" class="metric-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <div class="content-header">
+                    <h1 class="content-title">Transcription Evaluation and Analysis</h1>
+                    <p class="content-subtitle">Upload your audio file and ground truth text to evaluate transcription accuracy</p>
+                    
+                    <div class="mode-selector">
+                        <button class="mode-button active" data-mode="single">
+                            <i class="fas fa-eye"></i>
+                            <span>Single File</span>
+                        </button>
+                        <button class="mode-button disabled" data-mode="batch" disabled>
+                            <i class="fas fa-eye"></i>
+                            <span>Batching</span>
+                        </button>
+                        <button class="mode-button disabled" data-mode="multiple" disabled>
+                            <i class="fas fa-eye"></i>
+                            <span>Multiple Files</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="upload-container">
+                    <div class="upload-header">
+                        <div class="upload-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h2 class="upload-title">Upload Files</h2>
+                    </div>
+
+                    <form id="transcribeForm">
+                        <div class="upload-grid">
+                            <div>
+                                <div class="upload-zone" onclick="document.getElementById('groundTruthFile').click()">
+                                    <div class="upload-zone-icon">
+                                        <i class="fas fa-file-text"></i>
+                                    </div>
+                                    <div class="upload-zone-title">Ground Truth File</div>
+                                    <div class="upload-zone-desc">Upload .txt, .md, .pdf, or .docx file</div>
+                                </div>
+                                <input type="file" id="groundTruthFile" name="ground_truth_file" 
+                                       accept=".txt,.md,.pdf,.docx" class="file-input" required>
+                                <div id="groundTruthPreview" class="file-status"></div>
+                            </div>
+                            
+                            <div>
+                                <div class="upload-zone" onclick="document.getElementById('audioFile').click()">
+                                    <div class="upload-zone-icon">
+                                        <i class="fas fa-file-audio"></i>
+                                    </div>
+                                    <div class="upload-zone-title">Audio File</div>
+                                    <div class="upload-zone-desc">Upload .mp3, .wav, or .m4a file</div>
+                                </div>
+                                <input type="file" id="audioFile" name="audio_file" 
+                                       accept=".mp3,.wav,.m4a" class="file-input" required>
+                                <div id="audioPreview" class="file-status"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-bar">
+                            <button type="submit" class="primary-button">
+                                <i class="fas fa-play"></i>
+                                Start Analysis
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="results" class="results-section">
+                    <div class="results-header">
+                        <h3 class="results-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Analysis Results
+                        </h3>
+                    </div>
+                    
+                    <div class="results-grid">
+                        <div class="result-panel">
+                            <div class="result-panel-header">
+                                <h4 class="result-panel-title">
+                                    <i class="fas fa-file-text"></i>
+                                    Ground Truth
+                                </h4>
+                            </div>
+                            <div class="result-panel-content">
+                                <div id="groundTruthText" class="result-text"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-panel">
+                            <div class="result-panel-header">
+                                <h4 class="result-panel-title">
+                                    <i class="fas fa-microphone"></i>
+                                    Transcription - <span id="selectedModelName"></span>
+                                </h4>
+                            </div>
+                            <div class="result-panel-content">
+                                <div id="transcriptionText" class="result-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Include streaming module -->
+    {% include 'components/streaming.html' %}
+
+    <div id="loading" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Processing Transcription</div>
+            <div class="loading-subtext">This may take a few minutes for AWS services</div>
+        </div>
+    </div>
+
+    <!-- Socket.IO for streaming -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/streaming.js') }}"></script>
+
+    <script>
+        // File upload handling
+        document.getElementById('groundTruthFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const fileName = file.name.toLowerCase();
+                let content = '';
+                
+                if (fileName.endsWith('.txt') || fileName.endsWith('.md')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        content = e.target.result;
+                        document.getElementById('groundTruthPreview').innerHTML = 
+                            `<div class="file-status-item"><i class="fas fa-check"></i>${file.name} loaded successfully</div>`;
+                        // Store the raw content for display
+                        document.getElementById('groundTruthText').textContent = content;
+                        // Show the results section to display the ground truth
+                        document.getElementById('results').style.display = 'block';
+                    };
+                    reader.readAsText(file);
+                } else if (fileName.endsWith('.pdf') || fileName.endsWith('.docx')) {
+                    // For PDF and DOCX files, we'll show a message that the content will be extracted on the server
+                    document.getElementById('groundTruthPreview').innerHTML = 
+                        `<div class="file-status-item"><i class="fas fa-check"></i>${file.name} loaded successfully (content will be extracted on server)</div>`;
+                    // Clear the ground truth text since we can't preview PDF/DOCX content in browser
+                    document.getElementById('groundTruthText').textContent = 'Content will be extracted from ' + file.name + ' during processing...';
+                    // Show the results section
+                    document.getElementById('results').style.display = 'block';
+                }
+            }
+        });
+
+        document.getElementById('audioFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const audioUrl = URL.createObjectURL(file);
+                document.getElementById('audioPreview').innerHTML = `
+                    <div class="file-status-item">
+                        <i class="fas fa-check"></i>${file.name} loaded successfully
+                        <audio controls class="audio-player">
+                            <source src="${audioUrl}" type="audio/${file.name.split('.').pop()}">
+                        </audio>
+                    </div>
+                `;
+            }
+        });
+
+        // Form submission
+        document.getElementById('transcribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const audioFile = document.getElementById('audioFile').files[0];
+            const groundTruthFile = document.getElementById('groundTruthFile').files[0];
+            const selectedModel = document.getElementById('modelSelect').value;
+            
+            if (!audioFile || !groundTruthFile) {
+                alert('Please select both audio and ground truth files.');
+                return;
+            }
+            
+            formData.append('audio_file', audioFile);
+            formData.append('ground_truth_file', groundTruthFile);
+            formData.append('model', selectedModel);
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('accuracyDisplay').style.display = 'none';
+            
+            fetch('/transcribe', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    return;
+                }
+                
+                // Display results
+                document.getElementById('selectedModelName').textContent = data.model;
+                // Display the ground truth content from server response (handles all file formats)
+                document.getElementById('groundTruthText').textContent = data.ground_truth_display;
+                document.getElementById('transcriptionText').textContent = data.transcript;
+                
+                // Display accuracy
+                document.getElementById('accuracyValue').textContent = data.accuracy + '%';
+                document.getElementById('werValue').textContent = data.wer + '%';
+                document.getElementById('accuracyDisplay').style.display = 'block';
+                document.getElementById('results').style.display = 'block';
+            })
+            .catch(error => {
+                document.getElementById('loading').style.display = 'none';
+                alert('Error: ' + error.message);
+            });
+        });
+
+        // Drag and drop functionality
+        function setupDragAndDrop(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            
+            input.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                preview.classList.add('dragover');
+            });
+            
+            input.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                preview.classList.remove('dragover');
+            });
+            
+            input.addEventListener('drop', function(e) {
+                e.preventDefault();
+                preview.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    input.files = files;
+                    input.dispatchEvent(new Event('change'));
+                }
+            });
+        }
+
+        setupDragAndDrop('groundTruthFile', 'groundTruthPreview');
+        setupDragAndDrop('audioFile', 'audioPreview');
+
+        // Initialize streaming handler
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof StreamingHandler !== 'undefined') {
+                console.log('🚀 Initializing StreamingHandler from index.html...');
+                window.streamingHandler = new StreamingHandler();
+            } else {
+                console.error('❌ StreamingHandler not found!');
+            }
+        });
+
+        // Mode button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const modeButtons = document.querySelectorAll('.mode-button');
+            
+            modeButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Check if button is disabled
+                    if (this.classList.contains('disabled') || this.hasAttribute('disabled')) {
+                        return; // Don't allow interaction with disabled buttons
+                    }
+                    
+                    // Remove active class from all buttons
+                    modeButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Handle different modes
+                    const mode = this.getAttribute('data-mode');
+                    console.log('Selected mode:', mode);
+                    
+                    // Update UI based on selected mode
+                    updateUIForMode(mode);
+                });
+            });
+            
+            function updateUIForMode(mode) {
+                const uploadContainer = document.querySelector('.upload-container');
+                const uploadTitle = document.querySelector('.upload-title');
+                const streamingModule = document.getElementById('streamingModule');
+                const resultsSection = document.getElementById('results');
+                
+                // Hide streaming module by default
+                if (streamingModule) {
+                    streamingModule.style.display = 'none';
+                }
+                
+                switch(mode) {
+                    case 'single':
+                        uploadTitle.textContent = 'Upload Files';
+                        if (uploadContainer) uploadContainer.style.display = 'block';
+                        if (resultsSection) resultsSection.style.display = 'none';
+                        break;
+                    case 'batch':
+                        uploadTitle.textContent = 'Batch Upload';
+                        alert('Batch processing will be available soon!');
+                        // Reset to single mode since batch is not ready
+                        document.querySelector('[data-mode="single"]').click();
+                        break;
+                    case 'multiple':
+                        uploadTitle.textContent = 'Multiple Files Upload';
+                        alert('Multiple file processing will be available soon!');
+                        // Reset to single mode since multiple is not ready
+                        document.querySelector('[data-mode="single"]').click();
+                        break;
+                    case 'streaming':
+                        uploadTitle.textContent = 'Live Streaming';
+                        if (uploadContainer) uploadContainer.style.display = 'none';
+                        if (resultsSection) resultsSection.style.display = 'none';
+                        if (streamingModule) streamingModule.style.display = 'flex';
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html> 
