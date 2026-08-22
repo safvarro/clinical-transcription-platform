@@ -1,0 +1,67 @@
+<aside class="sidebar">
+    <div class="sidebar-section">
+        <div class="sidebar-title">Performance Metrics</div>
+        <div id="accuracyDisplay" class="metrics-panel">
+            <div class="metric-item">
+                <span class="metric-label">Accuracy</span>
+                <span id="accuracyValue" class="metric-value"></span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Word Error Rate</span>
+                <span id="werValue" class="metric-value"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">Model Configuration</div>
+        <select id="modelSelect" class="model-selector">
+            <option value="">Select Service</option>
+            <option value="Whisper">Whisper</option>
+            <option value="AWS Transcribe">AWS Transcribe</option>
+            <option value="Medical Transcribe">Medical Transcribe</option>
+            <option value="HealthScribe">HealthScribe</option>
+            <option value="AssemblyAI">AssemblyAI (SLAM-1)</option>
+            <option value="Deepgram">Deepgram (Nova-3)</option>
+            <!-- <option value="Gemini">Gemini (2.5 Flash)</option> -->
+        </select>
+    </div>
+
+    <div class="sidebar-section" id="streamingServiceSection" style="display: none;">
+        <div class="sidebar-title">Streaming Service</div>
+        <select id="streamingService" class="model-selector">
+            <option value="">Select Streaming Service</option>
+            <option value="AWS Transcribe">AWS Transcribe</option>
+            <option value="AssemblyAI">AssemblyAI</option>
+            <option value="Deepgram">Deepgram Nova 3</option>
+        </select>
+    </div>
+
+    <div class="sidebar-section" id="summaryGenerationSection" style="display: none;">
+        <div class="sidebar-title">Summary Generation</div>
+        <select id="summaryModelSelect" class="model-selector">
+            <option value="Nova Pro">Nova Pro</option>
+            <option value="Titan Text Express">Titan Text Express</option>
+            <option value="Claude 3.7 Sonnet" id="claudeOption" style="display: none;">Claude 3.7 Sonnet</option>
+        </select>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">Actions</div>
+        <button id="generateSummaryBtn" class="summary-button" disabled>
+            <i class="fas fa-file-alt"></i>
+            Generate Summary
+        </button>
+        <button id="evidenceMappingBtn" class="evidence-button" disabled>
+            <i class="fas fa-link"></i>
+            Evidence Mapping
+        </button>
+    </div>
+
+    <div id="backToUploadBtn" class="back-button" style="display: none;">
+        <button class="secondary-button">
+            <i class="fas fa-arrow-left"></i>
+            Back to Upload
+        </button>
+    </div>
+</aside>
