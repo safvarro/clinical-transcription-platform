@@ -1,0 +1,28 @@
+Overall Status: NEEDS_REVIEW
+
+Section Analysis:
+
+Reason for Visit:
+  Status: PASS
+
+Vitals and Statistics:
+  Status: PASS
+
+Medical History:
+  Status: PASS
+
+Physical Exam Findings:
+  Status: NEEDS_REVIEW
+  Hallucinations:
+    - General: Alert and oriented | The transcript does not mention any general physical exam findings.
+    - Cardiovascular: Deep breath examination performed, specific findings not detailed | The transcript does not mention a deep breath examination being performed.
+    - Respiratory: No shortness of breath reported | While the patient did report no shortness of breath, this was not part of a physical exam finding.
+  Recommendations:
+    - Remove unsupported physical exam findings from the summary.
+
+Diagnosis:
+  Status: PASS
+
+Encounter Plan:
+  Status: PASS
+
